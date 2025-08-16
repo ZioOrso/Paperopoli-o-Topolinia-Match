@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disney Personality Matcher</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Schermata Iniziale -->
+    <div id="homepage" class="screen active">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Disney Personality Matcher</h1>
+                <p class="hero-subtitle">Scopri quale personaggio Disney sei!</p>
+                <button id="startQuiz" class="btn btn--primary btn--hero">
+                    ✨ Inizia il Quiz ✨
+                </button>
+            </div>
+            <div class="floating-shapes">
+                <div class="shape shape-1">⭐</div>
+                <div class="shape shape-2">🎭</div>
+                <div class="shape shape-3">🎪</div>
+                <div class="shape shape-4">🎨</div>
+                <div class="shape shape-5">🎭</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questionario -->
+    <div id="quiz" class="screen">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressText" class="progress-text">1 / 22</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div id="questionCard" class="question-card">
+                    <div class="question-icon">❓</div>
+                    <h2 id="questionText" class="question-text"></h2>
+                    <div id="questionOptions" class="question-options"></div>
+                </div>
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="prevQuestion" class="btn btn--outline">⬅️ Indietro</button>
+                <button id="nextQuestion" class="btn btn--primary">Avanti ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Risultati -->
+    <div id="results" class="screen">
+        <div class="results-container">
+            <h1 class="results-title">🎉 Il tuo personaggio Disney! 🎉</h1>
+            
+            <div class="winner-card">
+                <div class="character-image">
+                    <div class="character-placeholder">🏆</div>
+                </div>
+                <h2 id="winnerName" class="character-name"></h2>
+                <div id="winnerMatch" class="match-percentage"></div>
+                <div id="winnerExplanation" class="character-explanation"></div>
+            </div>
+
+            <div class="runners-up">
+                <h3>Altri match interessanti:</h3>
+                <div class="runners-container">
+                    <div class="runner-card">
+                        <div class="runner-placeholder">🥈</div>
+                        <span id="runner1Name" class="runner-name"></span>
+                        <span id="runner1Match" class="runner-match"></span>
+                    </div>
+                    <div class="runner-card">
+                        <div class="runner-placeholder">🥉</div>
+                        <span id="runner2Name" class="runner-name"></span>
+                        <span id="runner2Match" class="runner-match"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button id="retakeQuiz" class="btn btn--primary">🔄 Riprova</button>
+                <button id="viewAllCharacters" class="btn btn--secondary">👀 Scopri altri personaggi</button>
+                <button id="shareResult" class="btn btn--outline">📱 Condividi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutti i Personaggi -->
+    <div id="allCharacters" class="screen">
+        <div class="characters-container">
+            <div class="characters-header">
+                <h1>Tutti i Personaggi Disney</h1>
+                <button id="backToHome" class="btn btn--outline">🏠 Torna alla Home</button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tutti</button>
+                <button class="filter-btn" data-filter="topolinia">Topolinia</button>
+                <button class="filter-btn" data-filter="paperopoli">Paperopoli</button>
+                <button class="filter-btn" data-filter="eroi">Eroi</button>
+                <button class="filter-btn" data-filter="cattivi">Cattivi</button>
+            </div>
+
+            <div id="charactersGrid" class="characters-grid">
+                <!-- I personaggi verranno aggiunti dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Stiamo calcolando il tuo personaggio Disney...</p>
+        </div>
+    </div>
+
+    <!-- Modal per condivisione -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Condividi il tuo risultato!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Ho scoperto di essere <span id="shareCharacter"></span>!</p>
+                <div class="share-buttons">
+                    <button class="btn btn--primary">📘 Facebook</button>
+                    <button class="btn btn--primary">🐦 Twitter</button>
+                    <button class="btn btn--primary">📷 Instagram</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
